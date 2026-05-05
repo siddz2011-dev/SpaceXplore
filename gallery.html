@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery — COSMOS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Exo+2:wght@200;300;400;500&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="starfield"></canvas>
+
+<nav id="mainNav">
+  <div class="nav-logo">
+    <a href="index.html" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:8px">
+      <span class="logo-icon">✦</span><span>COSMOS</span>
+    </a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="nav-link">HOME</a></li>
+    <li><a href="planets.html" class="nav-link">PLANETS</a></li>
+    <li><a href="missions.html" class="nav-link">MISSIONS</a></li>
+    <li><a href="gallery.html" class="nav-link active">GALLERY</a></li>
+  </ul>
+  <button id="audioToggle" class="audio-btn"><span id="audioIcon">🔇</span></button>
+</nav>
+
+<div id="galleryPage" class="page active">
+  <div class="page-hero">
+    <div class="page-hero-content">
+      <div class="section-label">NASA IMAGERY • HUBBLE • JAMES WEBB</div>
+      <h1 class="page-title">COSMIC GALLERY</h1>
+      <p class="page-subtitle">The universe through humanity's most powerful eyes — from Earth's backyard to the edge of time.</p>
+    </div>
+  </div>
+
+  <div class="gallery-controls">
+    <div class="gallery-search">
+      <input type="text" id="gallerySearch" placeholder="SEARCH COSMOS..." class="search-input">
+      <span class="search-icon">⌕</span>
+    </div>
+    <div class="gallery-filters">
+      <button class="filter-btn active" data-cat="all">ALL</button>
+      <button class="filter-btn" data-cat="planets">PLANETS</button>
+      <button class="filter-btn" data-cat="nebula">NEBULAE</button>
+      <button class="filter-btn" data-cat="galaxies">GALAXIES</button>
+      <button class="filter-btn" data-cat="missions">MISSIONS</button>
+    </div>
+  </div>
+
+  <!-- APOD ARCHIVE -->
+  <div class="section-header" style="padding: 0 60px;">
+    <div class="section-label">NASA APOD ARCHIVE</div>
+    <h2 class="section-title">ASTRONOMY PICTURES</h2>
+  </div>
+  <div class="gallery-grid" id="galleryGrid">
+    <div class="loading-spinner" style="grid-column:1/-1;padding:60px 0">
+      <div class="spinner"></div>
+      <span>LOADING COSMIC IMAGERY...</span>
+    </div>
+  </div>
+
+  <div class="load-more-container">
+    <button class="btn-primary" id="loadMoreBtn">LOAD MORE IMAGES</button>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox hidden">
+  <button class="lightbox-close" id="lightboxClose">✕</button>
+  <button class="lightbox-prev" id="lightboxPrev">‹</button>
+  <button class="lightbox-next" id="lightboxNext">›</button>
+  <div class="lightbox-content">
+    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox-info" id="lightboxInfo"></div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-logo">✦ COSMOS</div>
+  <p>Data powered by NASA Open APIs</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="starfield.js"></script>
+<script src="gallery-page.js"></script>
+</body>
+</html>

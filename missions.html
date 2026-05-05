@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Space Missions — COSMOS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Exo+2:wght@200;300;400;500&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="starfield"></canvas>
+
+<nav id="mainNav">
+  <div class="nav-logo">
+    <a href="index.html" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:8px">
+      <span class="logo-icon">✦</span><span>COSMOS</span>
+    </a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="nav-link">HOME</a></li>
+    <li><a href="planets.html" class="nav-link">PLANETS</a></li>
+    <li><a href="missions.html" class="nav-link active">MISSIONS</a></li>
+    <li><a href="gallery.html" class="nav-link">GALLERY</a></li>
+  </ul>
+  <button id="audioToggle" class="audio-btn"><span id="audioIcon">🔇</span></button>
+</nav>
+
+<div id="missionsPage" class="page active">
+  <div class="page-hero missions-hero">
+    <div class="page-hero-content">
+      <div class="section-label">NASA • ESA • JAXA • SPACEX</div>
+      <h1 class="page-title">SPACE MISSIONS</h1>
+      <p class="page-subtitle">Humanity's greatest journeys beyond Earth — past, present, and future.</p>
+    </div>
+    <div class="mission-counter">
+      <div class="counter-item">
+        <span class="counter-num">287</span>
+        <span class="counter-label">TOTAL MISSIONS</span>
+      </div>
+      <div class="counter-divider"></div>
+      <div class="counter-item">
+        <span class="counter-num">12</span>
+        <span class="counter-label">ACTIVE NOW</span>
+      </div>
+      <div class="counter-divider"></div>
+      <div class="counter-item">
+        <span class="counter-num">5</span>
+        <span class="counter-label">UPCOMING</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="timeline-section">
+    <div class="section-header">
+      <div class="section-label">CHRONOLOGICAL ORDER</div>
+      <h2 class="section-title">MISSION TIMELINE</h2>
+    </div>
+    <div class="era-filter">
+      <button class="era-btn active" data-era="all">ALL ERAS</button>
+      <button class="era-btn" data-era="early">SPACE RACE (1957–1972)</button>
+      <button class="era-btn" data-era="modern">MODERN ERA (1973–2010)</button>
+      <button class="era-btn" data-era="future">NEW FRONTIER (2011–NOW)</button>
+    </div>
+    <div class="timeline" id="missionsTimeline"></div>
+  </div>
+
+  <!-- ACTIVE MISSIONS -->
+  <div class="active-missions-section">
+    <div class="section-header">
+      <div class="section-label">REAL-TIME STATUS</div>
+      <h2 class="section-title">ACTIVE MISSIONS</h2>
+    </div>
+    <div class="active-missions-grid" id="activeMissionsGrid"></div>
+  </div>
+</div>
+
+<!-- MISSION DETAIL MODAL -->
+<div id="missionModal" class="modal-overlay hidden">
+  <div class="modal-container mission-modal">
+    <button class="modal-close" id="missionModalClose">✕</button>
+    <div id="missionModalContent"></div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-logo">✦ COSMOS</div>
+  <p>Data powered by NASA Open APIs & Solar System Data</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="starfield.js"></script>
+<script src="missions-page.js"></script>
+</body>
+</html>

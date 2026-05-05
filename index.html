@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COSMOS — Space Exploration Experience</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Exo+2:wght@200;300;400;500&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- AUDIO -->
+<audio id="spaceAmbient" loop>
+  <source src="https://www.soundjay.com/misc/sounds/space-1.mp3" type="audio/mpeg">
+</audio>
+
+<!-- STARFIELD CANVAS -->
+<canvas id="starfield"></canvas>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-logo">
+    <span class="logo-icon">✦</span>
+    <span>COSMOS</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="nav-link active">HOME</a></li>
+    <li><a href="planets.html" class="nav-link">PLANETS</a></li>
+    <li><a href="missions.html" class="nav-link">MISSIONS</a></li>
+    <li><a href="gallery.html" class="nav-link">GALLERY</a></li>
+  </ul>
+  <button id="audioToggle" class="audio-btn" title="Toggle Space Sounds">
+    <span id="audioIcon">🔇</span>
+  </button>
+</nav>
+
+<!-- HOME PAGE -->
+<div id="homePage" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">NASA DATA INTEGRATION</div>
+      <h1 class="hero-title">
+        <span class="title-line1">EXPLORE</span>
+        <span class="title-line2">THE</span>
+        <span class="title-line3">COSMOS</span>
+      </h1>
+      <p class="hero-subtitle">Journey through the infinite universe. Discover planets, missions, and the mysteries of deep space.</p>
+      <div class="hero-cta">
+        <a href="planets.html" class="btn-primary">BEGIN JOURNEY</a>
+        <a href="missions.html" class="btn-secondary">VIEW MISSIONS</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num" data-target="8">0</span>
+          <span class="stat-label">PLANETS</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="200">0</span>
+          <span class="stat-label">MISSIONS</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="13800">0</span>
+          <span class="stat-label">BILLION YRS</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <canvas id="solarSystemCanvas"></canvas>
+    </div>
+  </section>
+
+  <!-- SCROLL INDICATOR -->
+  <div class="scroll-indicator">
+    <span>SCROLL TO EXPLORE</span>
+    <div class="scroll-arrow"></div>
+  </div>
+
+  <!-- FEATURED SECTION -->
+  <section class="featured-section" id="featured">
+    <div class="section-header">
+      <div class="section-label">FEATURED DESTINATIONS</div>
+      <h2 class="section-title">PLANETARY WONDERS</h2>
+    </div>
+    <div class="planet-cards" id="featuredPlanets"></div>
+  </section>
+
+  <!-- APOD SECTION -->
+  <section class="apod-section" id="apodSection">
+    <div class="section-header">
+      <div class="section-label">NASA • ASTRONOMY PICTURE OF THE DAY</div>
+      <h2 class="section-title">TODAY'S COSMIC VIEW</h2>
+    </div>
+    <div class="apod-container" id="apodContainer">
+      <div class="loading-spinner">
+        <div class="spinner"></div>
+        <span>FETCHING FROM DEEP SPACE...</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSIONS TEASER -->
+  <section class="missions-teaser">
+    <div class="missions-bg-text">EXPLORE</div>
+    <div class="missions-content">
+      <div class="section-label">HUMANITY'S GREATEST ENDEAVORS</div>
+      <h2 class="section-title">SPACE MISSIONS</h2>
+      <p>From Apollo to Artemis, humanity has reached beyond Earth's embrace into the cosmic ocean.</p>
+      <a href="missions.html" class="btn-primary">VIEW ALL MISSIONS</a>
+    </div>
+    <div class="missions-grid" id="missionsTeaserGrid"></div>
+  </section>
+
+  <!-- FACTS TICKER -->
+  <div class="facts-ticker">
+    <div class="ticker-label">SPACE FACT</div>
+    <div class="ticker-content" id="factsTicker"></div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-logo">✦ COSMOS</div>
+  <p>Data powered by NASA Open APIs & Solar System Data</p>
+  <p class="footer-sub">Built for space enthusiasts worldwide</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="starfield.js"></script>
+<script src="solar-system.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

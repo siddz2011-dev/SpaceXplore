@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planets — COSMOS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Exo+2:wght@200;300;400;500&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="starfield"></canvas>
+
+<nav id="mainNav">
+  <div class="nav-logo">
+    <a href="index.html" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:8px">
+      <span class="logo-icon">✦</span><span>COSMOS</span>
+    </a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="nav-link">HOME</a></li>
+    <li><a href="planets.html" class="nav-link active">PLANETS</a></li>
+    <li><a href="missions.html" class="nav-link">MISSIONS</a></li>
+    <li><a href="gallery.html" class="nav-link">GALLERY</a></li>
+  </ul>
+  <button id="audioToggle" class="audio-btn"><span id="audioIcon">🔇</span></button>
+</nav>
+
+<div id="planetsPage" class="page active">
+  <div class="page-hero">
+    <div class="page-hero-content">
+      <div class="section-label">OUR SOLAR SYSTEM</div>
+      <h1 class="page-title">PLANETARY ATLAS</h1>
+      <p class="page-subtitle">Explore the eight worlds that orbit our Sun — each a unique world of wonder.</p>
+    </div>
+    <canvas id="orbitCanvas"></canvas>
+  </div>
+
+  <div class="planets-filter">
+    <button class="filter-btn active" data-filter="all">ALL PLANETS</button>
+    <button class="filter-btn" data-filter="terrestrial">TERRESTRIAL</button>
+    <button class="filter-btn" data-filter="gas">GAS GIANTS</button>
+    <button class="filter-btn" data-filter="ice">ICE GIANTS</button>
+  </div>
+
+  <div class="planets-grid" id="planetsGrid"></div>
+</div>
+
+<!-- PLANET DETAIL MODAL -->
+<div id="planetModal" class="modal-overlay hidden">
+  <div class="modal-container">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div class="modal-left">
+      <canvas id="planetDetailCanvas" width="300" height="300"></canvas>
+      <div class="planet-quick-stats" id="planetQuickStats"></div>
+    </div>
+    <div class="modal-right" id="modalContent"></div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-logo">✦ COSMOS</div>
+  <p>Data powered by NASA Open APIs & Solar System Data</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="starfield.js"></script>
+<script src="planet-renderer.js"></script>
+<script src="planets-page.js"></script>
+</body>
+</html>
